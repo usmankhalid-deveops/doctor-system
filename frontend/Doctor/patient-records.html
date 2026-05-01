@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Records | Doctor Panel - HealthCare+</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="../js/auth.js"></script>
+    <script src="../js/records.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0891b2;
+        }
+        .logo i {
+            margin-right: 6px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #0891b2;
+        }
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f1f5f9;
+            padding: 6px 16px 6px 12px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .avatar {
+            background: #0891b2;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        /* Main layout */
+        .records-section {
+            padding: 40px 0;
+        }
+        .page-header {
+            margin-bottom: 32px;
+        }
+        .page-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .search-bar {
+            margin-bottom: 32px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .search-bar input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 40px;
+            font-size: 1rem;
+        }
+        .patient-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 32px;
+        }
+        /* Patient list sidebar */
+        .patient-list-card, .records-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .patient-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .patient-item:hover {
+            background: #f8fafc;
+        }
+        .patient-item.selected {
+            background: #e0f2fe;
+            border-radius: 16px;
+        }
+        .patient-info h4 {
+            font-weight: 600;
+        }
+        .records-list {
+            margin-top: 20px;
+        }
+        .record-item {
+            padding: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .record-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .record-meta {
+            font-size: 0.8rem;
+            color: #475569;
+            margin: 4px 0;
+        }
+        .badge {
+            background: #e0f2fe;
+            padding: 2px 8px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+        footer {
+            background: white;
+            text-align: center;
+            padding: 24px;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 40px;
+        }
+        @media (max-width: 800px) {
+            .patient-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"><i class="fas fa-hospital-user"></i> HealthCare+</div>
+                <div class="nav-links">
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="appointments.html">Appointments</a>
+                    <a href="patient-records.html" class="active">Patient Records</a>
+                    <a href="profile.html">Profile</a>
+                    <a href="../login.html" id="logoutBtn">Logout</a>
+                </div>
+                <div class="user-menu">
+                    <div class="avatar">DS</div>
+                    <span>Dr. Sarah Johnson</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="records-section">
+        <div class="container">
+            <div class="page-header">
+                <h1><i class="fas fa-folder-medical"></i> Patient Health Records</h1>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search by patient name or email...">
+            </div>
+            <div class="patient-grid">
+                <!-- Patient List -->
+                <div class="patient-list-card">
+                    <h3 style="margin-bottom: 16px;">My Patients</h3>
+                    <div id="patientsList">
+                        <!-- dynamic patient list -->
+                        <div class="empty-state">Loading patients...</div>
+                    </div>
+                </div>
+                <!-- Selected Patient Records -->
+                <div class="records-card">
+                    <div id="recordsDisplay">
+                        <div class="empty-state">Select a patient to view health records.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 HealthCare+ — Secure & Trusted Healthcare Platform</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mock patients data
+        const patients = [
+            { id: 1, name: "John Doe", email: "john@example.com", phone: "+1 234 567 8900", dob: "1990-05-15", bloodGroup: "O+" },
+            { id: 2, name: "Emily Smith", email: "emily@example.com", phone: "+1 345 678 9012", dob: "1995-08-22", bloodGroup: "A+" },
+            { id: 3, name: "Robert Brown", email: "robert@example.com", phone: "+1 456 789 0123", dob: "1972-11-03", bloodGroup: "B+" },
+            { id: 4, name: "Lisa Davis", email: "lisa@example.com", phone: "+1 567 890 1234", dob: "1983-02-18", bloodGroup: "AB+" },
+            { id: 5, name: "Michael Wilson", email: "michael@example.com", phone: "+1 678 901 2345", dob: "1964-09-30", bloodGroup: "O-", recent: true }
+        ];
+
+        // Mock health records for each patient
+        const healthRecordsDB = {
+            1: [
+                { id: 101, type: "Diagnosis", title: "Annual Physical 2025", date: "2025-03-15", doctor: "Dr. Sarah Johnson", description: "Normal blood pressure, healthy BMI. Recommended flu shot." },
+                { id: 102, type: "Lab Report", title: "Blood Test Results", date: "2025-02-28", doctor: "LabCorp", description: "CBC all normal, cholesterol slightly elevated." },
+                { id: 103, type: "Prescription", title: "Allergy Medication", date: "2025-01-20", doctor: "Dr. Michael Chen", description: "Cetirizine 10mg daily as needed." }
+            ],
+            2: [
+                { id: 201, type: "Diagnosis", title: "Follow-up Visit", date: "2025-04-10", doctor: "Dr. Sarah Johnson", description: "Migraine prevention plan prescribed." },
+                { id: 202, type: "Lab Report", title: "Thyroid Panel", date: "2025-03-05", doctor: "Quest Diagnostics", description: "TSH normal range." }
+            ],
+            3: [
+                { id: 301, type: "Diagnosis", title: "Hypertension Management", date: "2025-03-20", doctor: "Dr. Sarah Johnson", description: "Blood pressure medication adjusted." },
+                { id: 302, type: "Prescription", title: "Lisinopril", date: "2025-03-20", doctor: "Dr. Sarah Johnson", description: "10mg once daily." }
+            ],
+            4: [
+                { id: 401, type: "Lab Report", title: "Lipid Profile", date: "2025-02-10", doctor: "LabCorp", description: "Cholesterol 220, LDL high. Diet recommended." }
+            ],
+            5: [
+                { id: 501, type: "Diagnosis", title: "Diabetes Type 2", date: "2025-01-15", doctor: "Dr. Sarah Johnson", description: "HbA1c 7.2, started Metformin." },
+                { id: 502, type: "Prescription", title: "Metformin", date: "2025-01-15", doctor: "Dr. Sarah Johnson", description: "500mg twice daily with meals." }
+            ]
+        };
+
+        let selectedPatientId = null;
+
+        function renderPatientList(filterText = "") {
+            const filtered = patients.filter(p => 
+                p.name.toLowerCase().includes(filterText.toLowerCase()) || 
+                p.email.toLowerCase().includes(filterText.toLowerCase())
+            );
+            const container = document.getElementById('patientsList');
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="empty-state">No patients found.</div>';
+                return;
+            }
+            container.innerHTML = filtered.map(p => `
+                <div class="patient-item ${selectedPatientId === p.id ? 'selected' : ''}" data-id="${p.id}">
+                    <div class="patient-info">
+                        <h4>${p.name}</h4>
+                        <p style="font-size:0.8rem; color:#475569;">${p.email} | ${p.phone}</p>
+                    </div>
+                    <i class="fas fa-chevron-right" style="color:#94a3b8;"></i>
+                </div>
+            `).join('');
+            // attach click handlers
+            document.querySelectorAll('.patient-item').forEach(el => {
+                el.addEventListener('click', () => {
+                    const id = parseInt(el.dataset.id);
+                    selectPatient(id);
+                });
+            });
+        }
+
+        function selectPatient(patientId) {
+            selectedPatientId = patientId;
+            renderPatientList(document.getElementById('searchInput').value);
+            displayPatientRecords(patientId);
+        }
+
+        function displayPatientRecords(patientId) {
+            const patient = patients.find(p => p.id === patientId);
+            const records = healthRecordsDB[patientId] || [];
+            const container = document.getElementById('recordsDisplay');
+            if (!patient) return;
+            if (records.length === 0) {
+                container.innerHTML = `<div class="empty-state">No health records found for ${patient.name}.</div>`;
+                return;
+            }
+            container.innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <h3>${patient.name}</h3>
+                    <p style="color:#475569; font-size:0.85rem;">DOB: ${patient.dob} | Blood: ${patient.bloodGroup}</p>
+                </div>
+                <div class="records-list">
+                    ${records.map(rec => `
+                        <div class="record-item">
+                            <div class="record-title">${rec.title} <span class="badge">${rec.type}</span></div>
+                            <div class="record-meta"><i class="far fa-calendar-alt"></i> ${rec.date} | <i class="fas fa-user-md"></i> ${rec.doctor}</div>
+                            <p style="margin-top: 8px; font-size:0.9rem;">${rec.description}</p>
+                        </div>
+                    `).join('')}
+                </div>
+                <button class="btn-outline" style="margin-top: 16px; padding: 8px 16px;" onclick="alert('Add new record feature (backend integration)')">+ Add New Record</button>
+            `;
+        }
+
+        // Search input
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', (e) => {
+            renderPatientList(e.target.value);
+        });
+
+        // Logout
+        document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.clear();
+            window.location.href = '../login.html';
+        });
+
+        // Initial load
+        renderPatientList();
+        // Optionally select first patient
+        if (patients.length > 0) selectPatient(patients[0].id);
+    </script>
+</body>
+</html>

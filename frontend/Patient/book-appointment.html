@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | HealthCare+</title>
+    <link rel="stylesheet" href="../css/style.css">
+   <link rel="stylesheet" href="../css/dashboard.css">
+   <link rel="stylesheet" href="../css/forms.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0891b2;
+        }
+        .logo i {
+            margin-right: 6px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #0891b2;
+        }
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f1f5f9;
+            padding: 6px 16px 6px 12px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .avatar {
+            background: #0891b2;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        /* Main content */
+        .booking-section {
+            padding: 40px 0;
+        }
+        .page-header {
+            margin-bottom: 32px;
+        }
+        .page-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .page-header p {
+            color: #475569;
+        }
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 32px;
+        }
+        /* Doctor selection card */
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            margin-bottom: 24px;
+        }
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .doctor-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .doctor-option {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .doctor-option.selected {
+            border-color: #0891b2;
+            background: #f0fdfa;
+        }
+        .doctor-avatar {
+            width: 60px;
+            height: 60px;
+            background: #e0f2fe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #0891b2;
+        }
+        .doctor-info h4 {
+            font-weight: 700;
+        }
+        .doctor-info p {
+            font-size: 0.85rem;
+            color: #475569;
+        }
+        .fee {
+            margin-left: auto;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        /* Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 24px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            background: #f8fafc;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #0891b2;
+            box-shadow: 0 0 0 3px rgba(8,145,178,0.2);
+        }
+        .time-slots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .time-slot {
+            background: #f1f5f9;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+        .time-slot.selected {
+            background: #0891b2;
+            color: white;
+        }
+        .btn-primary {
+            background: #0891b2;
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-primary:hover {
+            background: #0d9488;
+            transform: translateY(-2px);
+        }
+        .summary-card {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 24px;
+            position: sticky;
+            top: 100px;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .total {
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-top: 16px;
+        }
+        @media (max-width: 900px) {
+            .booking-grid { grid-template-columns: 1fr; }
+        }
+        footer {
+            background: white;
+            text-align: center;
+            padding: 24px;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"><i class="fas fa-hospital-user"></i> HealthCare+</div>
+                <div class="nav-links">
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="book-appointment.html" class="active">Book Appointment</a>
+                    <a href="my-appointments.html">My Appointments</a>
+                    <a href="health-records.html">Health Records</a>
+                    <a href="profile.html">Profile</a>
+                    <a href="../login.html" id="logoutBtn">Logout</a>
+                </div>
+                <div class="user-menu">
+                    <div class="avatar">JD</div>
+                    <span>John Doe</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="booking-section">
+        <div class="container">
+            <div class="page-header">
+                <h1>Book an Appointment</h1>
+                <p>Select a doctor, choose date & time, and confirm your booking.</p>
+            </div>
+
+            <div class="booking-grid">
+                <!-- Left Column: Doctor & Form -->
+                <div>
+                    <!-- Select Doctor -->
+                    <div class="card">
+                        <div class="card-title">👨‍⚕️ Select Doctor</div>
+                        <div class="doctor-list" id="doctorList">
+                            <!-- Dynamic doctor options will be shown here -->
+                        </div>
+                    </div>
+
+                    <!-- Date & Time -->
+                    <div class="card">
+                        <div class="card-title">📅 Appointment Details</div>
+                        <div class="form-group">
+                            <label>Appointment Date *</label>
+                            <input type="date" id="appointmentDate" min="">
+                        </div>
+                        <div class="form-group">
+                            <label>Select Time Slot *</label>
+                            <div class="time-slots" id="timeSlots">
+                                <!-- Time slots will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Reason for Visit *</label>
+                            <textarea rows="3" id="reason" placeholder="Describe your symptoms or reason for appointment..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Additional Notes (optional)</label>
+                            <textarea rows="2" id="notes" placeholder="Any extra information for the doctor..."></textarea>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" id="confirmBtn">Confirm Appointment →</button>
+                </div>
+
+                <!-- Right Column: Summary -->
+                <div>
+                    <div class="summary-card">
+                        <h3 style="margin-bottom: 16px;">Appointment Summary</h3>
+                        <div class="summary-item">
+                            <span>Doctor:</span>
+                            <span id="summaryDoctor">Not selected</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Specialty:</span>
+                            <span id="summarySpecialty">—</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Date:</span>
+                            <span id="summaryDate">—</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Time:</span>
+                            <span id="summaryTime">—</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Consultation Fee:</span>
+                            <span id="summaryFee">$0</span>
+                        </div>
+                        <div class="total">
+                            Total: <span id="totalFee">$0</span>
+                        </div>
+                        <p style="font-size: 0.75rem; margin-top: 16px; color:#64748b;">
+                            <i class="fas fa-shield-alt"></i> Free cancellation up to 24 hours before appointment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 HealthCare+ — Your trusted health partner.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mock doctor data (replace with API call later)
+        const doctors = [
+            { id: 1, name: "Dr. Sarah Johnson", specialty: "General Physician", experience: "12+ years", fee: 80, avatar: "👩‍⚕️" },
+            { id: 2, name: "Dr. Michael Chen", specialty: "Cardiologist", experience: "15+ years", fee: 150, avatar: "👨‍⚕️" },
+            { id: 3, name: "Dr. Emily Rodriguez", specialty: "Dermatologist", experience: "8+ years", fee: 100, avatar: "👩‍⚕️" },
+            { id: 4, name: "Dr. James Wilson", specialty: "Pediatrician", experience: "10+ years", fee: 90, avatar: "👨‍⚕️" },
+            { id: 5, name: "Dr. Lisa Patel", specialty: "Neurologist", experience: "18+ years", fee: 200, avatar: "👩‍⚕️" }
+        ];
+
+        let selectedDoctor = null;
+        let selectedTimeSlot = null;
+
+        // Populate doctor list
+        function renderDoctors() {
+            const container = document.getElementById('doctorList');
+            container.innerHTML = doctors.map(doc => `
+                <div class="doctor-option" data-id="${doc.id}">
+                    <div class="doctor-avatar">${doc.avatar}</div>
+                    <div class="doctor-info">
+                        <h4>${doc.name}</h4>
+                        <p>${doc.specialty} • ${doc.experience}</p>
+                    </div>
+                    <div class="fee">$${doc.fee}</div>
+                </div>
+            `).join('');
+            
+            // Add click listeners
+            document.querySelectorAll('.doctor-option').forEach(el => {
+                el.addEventListener('click', () => {
+                    const id = parseInt(el.dataset.id);
+                    selectedDoctor = doctors.find(d => d.id === id);
+                    // Update UI
+                    document.querySelectorAll('.doctor-option').forEach(opt => opt.classList.remove('selected'));
+                    el.classList.add('selected');
+                    updateSummary();
+                });
+            });
+        }
+
+        // Time slots (mock)
+        const timeSlots = ["9:00 AM", "10:00 AM", "11:00 AM", "2:00 PM", "3:00 PM", "4:00 PM"];
+        function renderTimeSlots() {
+            const container = document.getElementById('timeSlots');
+            container.innerHTML = timeSlots.map(slot => `
+                <div class="time-slot" data-time="${slot}">${slot}</div>
+            `).join('');
+            document.querySelectorAll('.time-slot').forEach(el => {
+                el.addEventListener('click', () => {
+                    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                    el.classList.add('selected');
+                    selectedTimeSlot = el.dataset.time;
+                    updateSummary();
+                });
+            });
+        }
+
+        // Update right sidebar summary
+        function updateSummary() {
+            const summaryDoctor = document.getElementById('summaryDoctor');
+            const summarySpecialty = document.getElementById('summarySpecialty');
+            const summaryDate = document.getElementById('summaryDate');
+            const summaryTime = document.getElementById('summaryTime');
+            const summaryFee = document.getElementById('summaryFee');
+            const totalFeeSpan = document.getElementById('totalFee');
+            
+            if (selectedDoctor) {
+                summaryDoctor.innerText = selectedDoctor.name;
+                summarySpecialty.innerText = selectedDoctor.specialty;
+                summaryFee.innerText = `$${selectedDoctor.fee}`;
+                totalFeeSpan.innerText = `$${selectedDoctor.fee}`;
+            } else {
+                summaryDoctor.innerText = "Not selected";
+                summarySpecialty.innerText = "—";
+                summaryFee.innerText = "$0";
+                totalFeeSpan.innerText = "$0";
+            }
+            
+            const dateVal = document.getElementById('appointmentDate').value;
+            if (dateVal) {
+                const formatted = new Date(dateVal).toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+                summaryDate.innerText = formatted;
+            } else {
+                summaryDate.innerText = "—";
+            }
+            
+            summaryTime.innerText = selectedTimeSlot ? selectedTimeSlot : "—";
+        }
+
+        // Set min date to today
+        function setMinDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointmentDate').min = today;
+        }
+
+        // Confirm booking
+        document.getElementById('confirmBtn').addEventListener('click', () => {
+            if (!selectedDoctor) {
+                alert("Please select a doctor.");
+                return;
+            }
+            const date = document.getElementById('appointmentDate').value;
+            if (!date) {
+                alert("Please select an appointment date.");
+                return;
+            }
+            if (!selectedTimeSlot) {
+                alert("Please select a time slot.");
+                return;
+            }
+            const reason = document.getElementById('reason').value.trim();
+            if (!reason) {
+                alert("Please provide a reason for your visit.");
+                return;
+            }
+            
+            // Mock: show success and redirect (replace with API call later)
+            alert(`Appointment booked successfully with ${selectedDoctor.name} on ${date} at ${selectedTimeSlot}.`);
+            // In real app: POST to backend then redirect to my-appointments.html
+            window.location.href = "my-appointments.html";
+        });
+
+        // Event listeners for date change
+        document.getElementById('appointmentDate').addEventListener('change', updateSummary);
+        
+        // Initialize
+        renderDoctors();
+        renderTimeSlots();
+        setMinDate();
+        updateSummary();
+        
+        // Logout
+        document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.clear();
+            window.location.href = '../login.html';
+        });
+    </script>
+</body>
+</html>

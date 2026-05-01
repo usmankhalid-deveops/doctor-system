@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | Admin - HealthCare+</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Chart.js for charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0891b2;
+        }
+        .logo i {
+            margin-right: 6px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #0891b2;
+        }
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f1f5f9;
+            padding: 6px 16px 6px 12px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .avatar {
+            background: #0891b2;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        /* Main */
+        .reports-section {
+            padding: 40px 0;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+        .page-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .btn-primary {
+            background: #0891b2;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .date-range {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .date-range input {
+            padding: 8px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 40px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            background: #e0f2fe;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #0891b2;
+        }
+        .stat-info h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        canvas {
+            max-height: 300px;
+            width: 100%;
+        }
+        .summary-table {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        footer {
+            background: white;
+            text-align: center;
+            padding: 24px;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 40px;
+        }
+        @media (max-width: 800px) {
+            .chart-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"><i class="fas fa-hospital-user"></i> HealthCare+</div>
+                <div class="nav-links">
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="manage-doctors.html">Doctors</a>
+                    <a href="manage-patients.html">Patients</a>
+                    <a href="reports.html" class="active">Reports</a>
+                    <a href="../login.html" id="logoutBtn">Logout</a>
+                </div>
+                <div class="user-menu">
+                    <div class="avatar">AD</div>
+                    <span>Admin User</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="reports-section">
+        <div class="container">
+            <div class="page-header">
+                <h1><i class="fas fa-chart-line"></i> System Reports</h1>
+                <button class="btn-primary" id="exportBtn"><i class="fas fa-download"></i> Export Report (CSV)</button>
+            </div>
+            <div class="date-range">
+                <label>From: <input type="date" id="fromDate" value="2025-01-01"></label>
+                <label>To: <input type="date" id="toDate" value="2025-04-26"></label>
+                <button class="btn-primary" id="filterBtn">Apply Filter</button>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalAppointments">384</h3>
+                        <p>Total Appointments</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalRevenue">$42,850</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-user-md"></i></div>
+                    <div class="stat-info">
+                        <h3 id="activeDoctors">52</h3>
+                        <p>Active Doctors</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalPatients">1,248</h3>
+                        <p>Total Patients</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="chart-grid">
+                <div class="card">
+                    <div class="card-title">📊 Appointments (Last 6 Months)</div>
+                    <canvas id="appointmentsChart"></canvas>
+                </div>
+                <div class="card">
+                    <div class="card-title">💰 Revenue Trend</div>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Top Doctors / Departments Summary -->
+            <div class="summary-table">
+                <div class="card-title">🏆 Top Performing Doctors (by appointments)</div>
+                <table id="topDoctorsTable">
+                    <thead><tr><th>Doctor</th><th>Specialty</th><th>Appointments</th><th>Revenue</th></tr></thead>
+                    <tbody>
+                        <tr><td>Dr. Sarah Johnson</td><td>General Physician</td><td>78</td><td>$6,240</td></tr>
+                        <tr><td>Dr. Michael Chen</td><td>Cardiologist</td><td>52</td><td>$7,800</td></tr>
+                        <tr><td>Dr. Emily Rodriguez</td><td>Dermatologist</td><td>45</td><td>$4,500</td></tr>
+                        <tr><td>Dr. James Wilson</td><td>Pediatrician</td><td>38</td><td>$3,420</td></tr>
+                        <tr><td>Dr. Lisa Patel</td><td>Neurologist</td><td>29</td><td>$5,800</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 HealthCare+ — Admin Control Panel</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mock data for charts
+        const months = ['Nov 2024', 'Dec 2024', 'Jan 2025', 'Feb 2025', 'Mar 2025', 'Apr 2025'];
+        const appointmentsData = [45, 52, 68, 72, 85, 62];
+        const revenueData = [5400, 6240, 8160, 8640, 10200, 7440];
+
+        let appointmentsChart, revenueChart;
+
+        function initCharts() {
+            const ctx1 = document.getElementById('appointmentsChart').getContext('2d');
+            const ctx2 = document.getElementById('revenueChart').getContext('2d');
+            
+            appointmentsChart = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: months,
+                    datasets: [{
+                        label: 'Appointments',
+                        data: appointmentsData,
+                        backgroundColor: '#0891b2',
+                        borderRadius: 8
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: true }
+            });
+            
+            revenueChart = new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: months,
+                    datasets: [{
+                        label: 'Revenue ($)',
+                        data: revenueData,
+                        borderColor: '#0d9488',
+                        backgroundColor: 'rgba(13,148,136,0.1)',
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: true }
+            });
+        }
+
+        // Update stats when filter changes (demo)
+        function updateStats() {
+            const from = document.getElementById('fromDate').value;
+            const to = document.getElementById('toDate').value;
+            // Mock update – in real app, fetch filtered data from backend
+            document.getElementById('totalAppointments').innerText = Math.floor(300 + Math.random() * 150);
+            document.getElementById('totalRevenue').innerText = '$' + Math.floor(35000 + Math.random() * 15000);
+            alert(`Demo: Filter applied from ${from} to ${to}\n(Real backend integration would recalc data)`);
+        }
+
+        // Export to CSV (simple demo)
+        function exportReport() {
+            let csvContent = "Report Generated: HealthCare+ System\n\n";
+            csvContent += "Total Appointments," + document.getElementById('totalAppointments').innerText + "\n";
+            csvContent += "Total Revenue," + document.getElementById('totalRevenue').innerText + "\n";
+            csvContent += "Active Doctors," + document.getElementById('activeDoctors').innerText + "\n";
+            csvContent += "Total Patients," + document.getElementById('totalPatients').innerText + "\n\n";
+            csvContent += "Top Doctors (Name,Specialty,Appointments,Revenue)\n";
+            const rows = document.querySelectorAll('#topDoctorsTable tbody tr');
+            rows.forEach(row => {
+                const cols = row.querySelectorAll('td');
+                csvContent += `${cols[0].innerText},${cols[1].innerText},${cols[2].innerText},${cols[3].innerText}\n`;
+            });
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `healthcare_report_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+            URL.revokeObjectURL(link.href);
+        }
+
+        document.getElementById('filterBtn').addEventListener('click', updateStats);
+        document.getElementById('exportBtn').addEventListener('click', exportReport);
+        
+        // Logout
+        document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.clear();
+            window.location.href = '../login.html';
+        });
+
+        initCharts();
+    </script>
+</body>
+</html>

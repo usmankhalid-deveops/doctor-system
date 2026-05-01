@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | HealthCare+</title>
+    <script src="../js/auth.js"></script>
+    <script src="../js/appointments.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0891b2;
+        }
+        .logo i {
+            margin-right: 6px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #0891b2;
+        }
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f1f5f9;
+            padding: 6px 16px 6px 12px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .avatar {
+            background: #0891b2;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        /* Dashboard Layout */
+        .dashboard {
+            padding: 40px 0;
+        }
+        .welcome-header {
+            margin-bottom: 32px;
+        }
+        .welcome-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .welcome-header p {
+            color: #475569;
+        }
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            background: #e0f2fe;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #0891b2;
+        }
+        .stat-info h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+        .stat-info p {
+            color: #475569;
+        }
+        /* Two column layout */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn-link {
+            color: #0891b2;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .appointment-item, .record-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .appointment-info h4, .record-info h4 {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .appointment-info p, .record-info p {
+            font-size: 0.85rem;
+            color: #475569;
+        }
+        .status {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .status.cancelled {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+        .btn-small {
+            background: #0891b2;
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .quick-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+        .action-btn {
+            background: #f8fafc;
+            padding: 12px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .action-btn:hover {
+            background: #e2e8f0;
+        }
+        @media (max-width: 800px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 500px) {
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+        footer {
+            background: white;
+            text-align: center;
+            padding: 24px;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"><i class="fas fa-hospital-user"></i> HealthCare+</div>
+                <div class="nav-links">
+                    <a href="dashboard.html" class="active">Dashboard</a>
+                    <a href="book-appointment.html">Book Appointment</a>
+                    <a href="my-appointments.html">My Appointments</a>
+                    <a href="health-records.html">Health Records</a>
+                    <a href="profile.html">Profile</a>
+                    <a href="../login.html" id="logoutBtn">Logout</a>
+                </div>
+                <div class="user-menu">
+                    <div class="avatar">JD</div>
+                    <span>John Doe</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <div class="container">
+            <div class="welcome-header">
+                <h1>Welcome back, John! 👋</h1>
+                <p>Manage your appointments, health records, and more.</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-info">
+                        <h3>3</h3>
+                        <p>Upcoming Appointments</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-notes-medical"></i></div>
+                    <div class="stat-info">
+                        <h3>5</h3>
+                        <p>Health Records</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-user-md"></i></div>
+                    <div class="stat-info">
+                        <h3>2</h3>
+                        <p>Doctors Consulted</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two column: upcoming & recent records -->
+            <div class="dashboard-grid">
+                <!-- Upcoming Appointments -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>📅 Upcoming Appointments</span>
+                        <a href="my-appointments.html" class="btn-link">View all →</a>
+                    </div>
+                    <div class="appointment-item">
+                        <div class="appointment-info">
+                            <h4>Dr. Sarah Johnson</h4>
+                            <p><i class="far fa-calendar-alt"></i> Today, 2:30 PM</p>
+                            <p><i class="fas fa-map-marker-alt"></i> Virtual Consultation</p>
+                        </div>
+                        <span class="status">Confirmed</span>
+                    </div>
+                    <div class="appointment-item">
+                        <div class="appointment-info">
+                            <h4>Dr. Michael Chen</h4>
+                            <p><i class="far fa-calendar-alt"></i> May 5, 2025 • 10:00 AM</p>
+                            <p>Cardiology · In-person</p>
+                        </div>
+                        <span class="status">Confirmed</span>
+                    </div>
+                    <div class="appointment-item">
+                        <div class="appointment-info">
+                            <h4>Dr. Emily Rodriguez</h4>
+                            <p><i class="far fa-calendar-alt"></i> May 10, 2025 • 3:15 PM</p>
+                            <p>Dermatology · Virtual</p>
+                        </div>
+                        <span class="status">Pending</span>
+                    </div>
+                    <div style="margin-top: 16px;">
+                        <a href="book-appointment.html" class="btn-small"><i class="fas fa-plus"></i> Book New Appointment</a>
+                    </div>
+                </div>
+
+                <!-- Recent Health Records -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>📋 Recent Health Records</span>
+                        <a href="health-records.html" class="btn-link">View all →</a>
+                    </div>
+                    <div class="record-item">
+                        <div class="record-info">
+                            <h4>Annual Physical - 2025</h4>
+                            <p>Dr. Sarah Johnson • Mar 15, 2025</p>
+                        </div>
+                        <a href="#" style="color:#0891b2;"><i class="fas fa-download"></i></a>
+                    </div>
+                    <div class="record-item">
+                        <div class="record-info">
+                            <h4>Blood Test Results</h4>
+                            <p>LabCorp • Feb 28, 2025</p>
+                        </div>
+                        <a href="#" style="color:#0891b2;"><i class="fas fa-download"></i></a>
+                    </div>
+                    <div class="record-item">
+                        <div class="record-info">
+                            <h4>Prescription - Allergy</h4>
+                            <p>Dr. Michael Chen • Jan 20, 2025</p>
+                        </div>
+                        <a href="#" style="color:#0891b2;"><i class="fas fa-download"></i></a>
+                    </div>
+                    <div style="margin-top: 16px;">
+                        <a href="health-records.html" class="btn-small">View Full History</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card" style="margin-bottom: 20px;">
+                <div class="card-title">⚡ Quick Actions</div>
+                <div class="quick-actions">
+                    <a href="book-appointment.html" class="action-btn"><i class="fas fa-calendar-plus"></i> Book Appointment</a>
+                    <a href="health-records.html" class="action-btn"><i class="fas fa-upload"></i> Upload Record</a>
+                    <a href="profile.html" class="action-btn"><i class="fas fa-user-edit"></i> Update Profile</a>
+                    <a href="#" class="action-btn"><i class="fas fa-comment-dots"></i> Message Doctor</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 HealthCare+ — Your trusted health partner.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simulate logged-in user (in real app you would get from localStorage/token)
+        // For demo, just handle logout
+        document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('token');
+            localStorage.removeItem('userRole');
+            window.location.href = '../login.html';
+        });
+
+        // In a real app, you would fetch actual data from backend API
+        // Example: fetch('/api/patient/dashboard').then(...)
+    </script>
+</body>
+</html>

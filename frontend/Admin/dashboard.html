@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | HealthCare+</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0891b2;
+        }
+        .logo i {
+            margin-right: 6px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #0891b2;
+        }
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f1f5f9;
+            padding: 6px 16px 6px 12px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .avatar {
+            background: #0891b2;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        /* Dashboard */
+        .dashboard {
+            padding: 40px 0;
+        }
+        .welcome-header {
+            margin-bottom: 32px;
+        }
+        .welcome-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            background: #e0f2fe;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #0891b2;
+        }
+        .stat-info h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .btn-link {
+            color: #0891b2;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+        .badge {
+            background: #e0f2fe;
+            padding: 2px 10px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+        }
+        footer {
+            background: white;
+            text-align: center;
+            padding: 24px;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            margin-top: 40px;
+        }
+        @media (max-width: 800px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"><i class="fas fa-hospital-user"></i> HealthCare+</div>
+                <div class="nav-links">
+                    <a href="dashboard.html" class="active">Dashboard</a>
+                    <a href="manage-doctors.html">Doctors</a>
+                    <a href="manage-patients.html">Patients</a>
+                    <a href="reports.html">Reports</a>
+                    <a href="../login.html" id="logoutBtn">Logout</a>
+                </div>
+                <div class="user-menu">
+                    <div class="avatar">AD</div>
+                    <span>Admin User</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <div class="container">
+            <div class="welcome-header">
+                <h1>Admin Dashboard</h1>
+                <p>System overview and key metrics.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-info">
+                        <h3>1,248</h3>
+                        <p>Total Patients</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-user-md"></i></div>
+                    <div class="stat-info">
+                        <h3>52</h3>
+                        <p>Active Doctors</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-info">
+                        <h3>384</h3>
+                        <p>Appointments (This Month)</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="stat-info">
+                        <h3>$42,850</h3>
+                        <p>Revenue (Monthly)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Recent Appointments -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>📋 Recent Appointments</span>
+                        <a href="reports.html" class="btn-link">View All →</a>
+                    </div>
+                    <div class="list-item">
+                        <span>John Doe → Dr. Sarah Johnson</span>
+                        <span class="badge">Today 10:00 AM</span>
+                    </div>
+                    <div class="list-item">
+                        <span>Emily Smith → Dr. Michael Chen</span>
+                        <span class="badge">Today 11:30 AM</span>
+                    </div>
+                    <div class="list-item">
+                        <span>Robert Brown → Dr. Emily Rodriguez</span>
+                        <span class="badge">Tomorrow 2:00 PM</span>
+                    </div>
+                    <div class="list-item">
+                        <span>Lisa Davis → Dr. James Wilson</span>
+                        <span class="badge">May 5, 3:00 PM</span>
+                    </div>
+                </div>
+
+                <!-- Pending Approvals & Alerts -->
+                <div class="card">
+                    <div class="card-title">
+                        <span>⚠️ Pending Actions</span>
+                    </div>
+                    <div class="list-item">
+                        <span>New doctor registration: Dr. Alan Grant</span>
+                        <button class="btn-link" style="background:none; border:none; color:#0891b2;">Verify</button>
+                    </div>
+                    <div class="list-item">
+                        <span>Patient report flagged: High priority lab results</span>
+                        <button class="btn-link">Review</button>
+                    </div>
+                    <div class="list-item">
+                        <span>Payment dispute: Appointment #A-3421</span>
+                        <button class="btn-link">Resolve</button>
+                    </div>
+                    <div class="list-item">
+                        <span>System backup pending</span>
+                        <button class="btn-link">Run now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <div class="card-title">⚡ Quick Admin Actions</div>
+                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <button class="btn-link" style="background:#0891b2; color:white; padding:8px 20px; border-radius:40px;" onclick="alert('Add new doctor form (backend integration)')">+ Add Doctor</button>
+                    <button class="btn-link" style="border:1px solid #0891b2; padding:8px 20px; border-radius:40px;" onclick="alert('Export system reports')">📊 Export Reports</button>
+                    <button class="btn-link" style="border:1px solid #0891b2; padding:8px 20px; border-radius:40px;" onclick="alert('Manage system settings')">⚙️ System Settings</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 HealthCare+ — Admin Control Panel</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.clear();
+            window.location.href = '../login.html';
+        });
+    </script>
+</body>
+</html>

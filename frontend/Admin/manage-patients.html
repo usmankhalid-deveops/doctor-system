@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Patients | Admin - HealthCare+</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0891b2;
+        }
+        .logo i {
+            margin-right: 6px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #0891b2;
+        }
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f1f5f9;
+            padding: 6px 16px 6px 12px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .avatar {
+            background: #0891b2;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        /* Main */
+        .manage-section {
+            padding: 40px 0;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+        .page-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .btn-primary {
+            background: #0891b2;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .search-bar {
+            margin-bottom: 24px;
+            display: flex;
+            gap: 12px;
+        }
+        .search-bar input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 40px;
+            font-size: 1rem;
+        }
+        .patients-table {
+            background: white;
+            border-radius: 24px;
+            overflow-x: auto;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+        }
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin: 0 4px;
+            font-size: 1rem;
+        }
+        .action-btn.edit { color: #0891b2; }
+        .action-btn.delete { color: #dc2626; }
+        .status-badge {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status-badge.inactive {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 32px;
+            padding: 32px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-content h3 {
+            margin-bottom: 16px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 24px;
+            font-family: inherit;
+        }
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        footer {
+            background: white;
+            text-align: center;
+            padding: 24px;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 40px;
+        }
+        @media (max-width: 700px) {
+            th, td { padding: 12px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"><i class="fas fa-hospital-user"></i> HealthCare+</div>
+                <div class="nav-links">
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="manage-doctors.html">Doctors</a>
+                    <a href="manage-patients.html" class="active">Patients</a>
+                    <a href="reports.html">Reports</a>
+                    <a href="../login.html" id="logoutBtn">Logout</a>
+                </div>
+                <div class="user-menu">
+                    <div class="avatar">AD</div>
+                    <span>Admin User</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="manage-section">
+        <div class="container">
+            <div class="page-header">
+                <h1><i class="fas fa-users"></i> Manage Patients</h1>
+                <button class="btn-primary" id="addPatientBtn"><i class="fas fa-plus"></i> Add New Patient</button>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search by name, email, or phone...">
+            </div>
+            <div class="patients-table">
+                <table id="patientsTable">
+                    <thead>
+                        <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>DOB</th><th>Blood Group</th><th>Status</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody id="patientsTableBody">
+                        <tr><td colspan="8" style="text-align:center;">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Patient Form Modal -->
+    <div id="patientModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Add New Patient</h3>
+            <form id="patientForm">
+                <input type="hidden" id="patientId">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="patName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="patEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone *</label>
+                    <input type="text" id="patPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" id="patDob">
+                </div>
+                <div class="form-group">
+                    <label>Blood Group</label>
+                    <select id="patBloodGroup">
+                        <option value="">Select</option>
+                        <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                        <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea rows="2" id="patAddress"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="patStatus">
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-primary" style="background:#94a3b8;" id="cancelModalBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Patient</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 HealthCare+ — Admin Control Panel</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mock patients data
+        let patients = [
+            { id: 1, name: "John Doe", email: "john@example.com", phone: "+1 234 567 8900", dob: "1990-05-15", bloodGroup: "O+", address: "123 Main St, NY", status: "active" },
+            { id: 2, name: "Emily Smith", email: "emily@example.com", phone: "+1 345 678 9012", dob: "1995-08-22", bloodGroup: "A+", address: "456 Oak Ave, LA", status: "active" },
+            { id: 3, name: "Robert Brown", email: "robert@example.com", phone: "+1 456 789 0123", dob: "1972-11-03", bloodGroup: "B+", address: "789 Pine Rd, Chicago", status: "active" },
+            { id: 4, name: "Lisa Davis", email: "lisa@example.com", phone: "+1 567 890 1234", dob: "1983-02-18", bloodGroup: "AB+", address: "321 Elm St, Houston", status: "inactive" },
+            { id: 5, name: "Michael Wilson", email: "michael@example.com", phone: "+1 678 901 2345", dob: "1964-09-30", bloodGroup: "O-", address: "654 Maple Dr, Phoenix", status: "active" }
+        ];
+        let nextId = 6;
+        let currentFilter = "";
+
+        function renderPatientsTable() {
+            const filtered = patients.filter(p => 
+                p.name.toLowerCase().includes(currentFilter) || 
+                p.email.toLowerCase().includes(currentFilter) ||
+                p.phone.toLowerCase().includes(currentFilter)
+            );
+            const tbody = document.getElementById('patientsTableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">No patients found</td></tr>';
+                return;
+            }
+            tbody.innerHTML = filtered.map(p => `
+                <tr>
+                    <td>${p.id}</td>
+                    <td>${p.name}</td>
+                    <td>${p.email}</td>
+                    <td>${p.phone}</td>
+                    <td>${p.dob || '—'}</td>
+                    <td>${p.bloodGroup || '—'}</td>
+                    <td><span class="status-badge ${p.status === 'inactive' ? 'inactive' : ''}">${p.status}</span></td>
+                    <td>
+                        <button class="action-btn edit" onclick="editPatient(${p.id})"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn delete" onclick="deletePatient(${p.id})"><i class="fas fa-trash-alt"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function editPatient(id) {
+            const p = patients.find(p => p.id === id);
+            if (p) {
+                document.getElementById('modalTitle').innerText = 'Edit Patient';
+                document.getElementById('patientId').value = p.id;
+                document.getElementById('patName').value = p.name;
+                document.getElementById('patEmail').value = p.email;
+                document.getElementById('patPhone').value = p.phone;
+                document.getElementById('patDob').value = p.dob || '';
+                document.getElementById('patBloodGroup').value = p.bloodGroup || '';
+                document.getElementById('patAddress').value = p.address || '';
+                document.getElementById('patStatus').value = p.status;
+                document.getElementById('patientModal').style.display = 'flex';
+            }
+        }
+
+        function deletePatient(id) {
+            if (confirm('Are you sure you want to delete this patient? This will also remove all their appointments and records.')) {
+                patients = patients.filter(p => p.id !== id);
+                renderPatientsTable();
+                alert('Patient deleted successfully.');
+            }
+        }
+
+        document.getElementById('addPatientBtn').addEventListener('click', () => {
+            document.getElementById('modalTitle').innerText = 'Add New Patient';
+            document.getElementById('patientForm').reset();
+            document.getElementById('patientId').value = '';
+            document.getElementById('patStatus').value = 'active';
+            document.getElementById('patientModal').style.display = 'flex';
+        });
+
+        document.getElementById('cancelModalBtn').addEventListener('click', () => {
+            document.getElementById('patientModal').style.display = 'none';
+        });
+
+        document.getElementById('patientForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('patientId').value;
+            const name = document.getElementById('patName').value;
+            const email = document.getElementById('patEmail').value;
+            const phone = document.getElementById('patPhone').value;
+            const dob = document.getElementById('patDob').value;
+            const bloodGroup = document.getElementById('patBloodGroup').value;
+            const address = document.getElementById('patAddress').value;
+            const status = document.getElementById('patStatus').value;
+
+            if (!name || !email || !phone) {
+                alert('Please fill all required fields (Name, Email, Phone).');
+                return;
+            }
+
+            if (id) {
+                // Update existing
+                const index = patients.findIndex(p => p.id == id);
+                if (index !== -1) {
+                    patients[index] = { ...patients[index], name, email, phone, dob, bloodGroup, address, status };
+                    alert('Patient updated successfully.');
+                }
+            } else {
+                // Add new
+                const newPatient = { id: nextId++, name, email, phone, dob, bloodGroup, address, status };
+                patients.push(newPatient);
+                alert('Patient added successfully.');
+            }
+            renderPatientsTable();
+            document.getElementById('patientModal').style.display = 'none';
+        });
+
+        // Search filter
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            currentFilter = e.target.value.toLowerCase();
+            renderPatientsTable();
+        });
+
+        // Logout
+        document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.clear();
+            window.location.href = '../login.html';
+        });
+
+        renderPatientsTable();
+    </script>
+</body>
+</html>

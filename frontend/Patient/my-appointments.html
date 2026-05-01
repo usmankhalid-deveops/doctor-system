@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Appointments | HealthCare+</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+     <script src="../js/auth.js"></script>
+     <script src="../js/appointments.js"></script>
+     <script src="../js/records.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0891b2;
+        }
+        .logo i {
+            margin-right: 6px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #0891b2;
+        }
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f1f5f9;
+            padding: 6px 16px 6px 12px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .avatar {
+            background: #0891b2;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        /* Main content */
+        .appointments-section {
+            padding: 40px 0;
+        }
+        .page-header {
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .page-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .btn-book {
+            background: #0891b2;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .tabs {
+            display: flex;
+            gap: 16px;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 28px;
+        }
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #475569;
+            border-bottom: 3px solid transparent;
+        }
+        .tab.active {
+            color: #0891b2;
+            border-bottom-color: #0891b2;
+        }
+        .appointment-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .appointment-info {
+            flex: 2;
+        }
+        .appointment-info h3 {
+            margin-bottom: 8px;
+        }
+        .appointment-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+        .status {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status.cancelled {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+        .status.completed {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+        .appointment-actions {
+            display: flex;
+            gap: 12px;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+        .btn-danger {
+            background: transparent;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .btn-danger:hover {
+            background: #fee2e2;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 24px;
+            color: #64748b;
+        }
+        footer {
+            background: white;
+            text-align: center;
+            padding: 24px;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+        @media (max-width: 700px) {
+            .appointment-card { flex-direction: column; align-items: stretch; }
+            .appointment-actions { justify-content: flex-end; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"><i class="fas fa-hospital-user"></i> HealthCare+</div>
+                <div class="nav-links">
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="book-appointment.html">Book Appointment</a>
+                    <a href="my-appointments.html" class="active">My Appointments</a>
+                    <a href="health-records.html">Health Records</a>
+                    <a href="profile.html">Profile</a>
+                    <a href="../login.html" id="logoutBtn">Logout</a>
+                </div>
+                <div class="user-menu">
+                    <div class="avatar">JD</div>
+                    <span>John Doe</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="appointments-section">
+        <div class="container">
+            <div class="page-header">
+                <h1>My Appointments</h1>
+                <a href="book-appointment.html" class="btn-book"><i class="fas fa-plus"></i> Book New</a>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="upcoming">Upcoming</div>
+                <div class="tab" data-tab="past">Past</div>
+                <div class="tab" data-tab="cancelled">Cancelled</div>
+            </div>
+
+            <div id="appointmentsContainer">
+                <!-- Appointments will be loaded here -->
+                <div class="empty-state">Loading...</div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 HealthCare+ — Your trusted health partner.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mock appointment data (replace with API call later)
+        const allAppointments = [
+            {
+                id: 1,
+                doctor: "Dr. Sarah Johnson",
+                specialty: "General Physician",
+                date: "2025-04-26",
+                time: "2:30 PM",
+                status: "confirmed",
+                fee: 80
+            },
+            {
+                id: 2,
+                doctor: "Dr. Michael Chen",
+                specialty: "Cardiologist",
+                date: "2025-05-05",
+                time: "10:00 AM",
+                status: "confirmed",
+                fee: 150
+            },
+            {
+                id: 3,
+                doctor: "Dr. Emily Rodriguez",
+                specialty: "Dermatologist",
+                date: "2025-05-10",
+                time: "3:15 PM",
+                status: "pending",
+                fee: 100
+            },
+            {
+                id: 4,
+                doctor: "Dr. James Wilson",
+                specialty: "Pediatrician",
+                date: "2025-04-15",
+                time: "11:00 AM",
+                status: "completed",
+                fee: 90
+            },
+            {
+                id: 5,
+                doctor: "Dr. Lisa Patel",
+                specialty: "Neurologist",
+                date: "2025-04-10",
+                time: "9:30 AM",
+                status: "cancelled",
+                fee: 200
+            }
+        ];
+
+        let currentTab = "upcoming";
+
+        function getStatusBadge(status) {
+            const statusMap = {
+                confirmed: { text: "Confirmed", class: "" },
+                pending: { text: "Pending", class: "" },
+                completed: { text: "Completed", class: "completed" },
+                cancelled: { text: "Cancelled", class: "cancelled" }
+            };
+            const s = statusMap[status] || { text: status, class: "" };
+            return `<span class="status ${s.class}">${s.text}</span>`;
+        }
+
+        function filterAppointments() {
+            const today = new Date().toISOString().split('T')[0];
+            if (currentTab === "upcoming") {
+                return allAppointments.filter(a => a.status !== "cancelled" && a.status !== "completed" && a.date >= today);
+            } else if (currentTab === "past") {
+                return allAppointments.filter(a => (a.status === "completed" || (a.status !== "cancelled" && a.date < today)));
+            } else {
+                return allAppointments.filter(a => a.status === "cancelled");
+            }
+        }
+
+        function cancelAppointment(id) {
+            if (confirm("Are you sure you want to cancel this appointment?")) {
+                const appointment = allAppointments.find(a => a.id === id);
+                if (appointment && appointment.status !== "cancelled" && appointment.status !== "completed") {
+                    appointment.status = "cancelled";
+                    renderAppointments();
+                    alert("Appointment cancelled successfully.");
+                    // In real app, send DELETE/PUT request to backend
+                } else {
+                    alert("This appointment cannot be cancelled.");
+                }
+            }
+        }
+
+        function rescheduleAppointment(id) {
+            alert("Reschedule feature: redirect to booking page with pre-filled data.\n(Implement via backend)");
+            // window.location.href = `book-appointment.html?reschedule=${id}`;
+        }
+
+        function renderAppointments() {
+            const filtered = filterAppointments();
+            const container = document.getElementById('appointmentsContainer');
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="empty-state"><i class="fas fa-calendar-times" style="font-size: 3rem; margin-bottom: 16px; display: block;"></i>No ${currentTab} appointments found.<br><a href="book-appointment.html" style="color:#0891b2;">Book an appointment →</a></div>`;
+                return;
+            }
+            container.innerHTML = filtered.map(app => `
+                <div class="appointment-card">
+                    <div class="appointment-info">
+                        <h3>${app.doctor}</h3>
+                        <div class="appointment-details">
+                            <span><i class="fas fa-stethoscope"></i> ${app.specialty}</span>
+                            <span><i class="far fa-calendar-alt"></i> ${new Date(app.date).toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}</span>
+                            <span><i class="far fa-clock"></i> ${app.time}</span>
+                            <span><i class="fas fa-dollar-sign"></i> $${app.fee}</span>
+                            ${getStatusBadge(app.status)}
+                        </div>
+                    </div>
+                    <div class="appointment-actions">
+                        ${app.status !== 'cancelled' && app.status !== 'completed' ? `
+                            <button class="btn-outline" onclick="rescheduleAppointment(${app.id})"><i class="fas fa-calendar-alt"></i> Reschedule</button>
+                            <button class="btn-danger" onclick="cancelAppointment(${app.id})"><i class="fas fa-times-circle"></i> Cancel</button>
+                        ` : ''}
+                        ${app.status === 'completed' ? `<button class="btn-outline" disabled style="opacity:0.5;">Completed</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentTab = tab.dataset.tab;
+                renderAppointments();
+            });
+        });
+
+        // Logout
+        document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.clear();
+            window.location.href = '../login.html';
+        });
+
+        renderAppointments();
+    </script>
+</body>
+</html>

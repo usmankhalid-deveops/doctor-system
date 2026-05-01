@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments | Doctor Panel - HealthCare+</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="../js/auth.js"></script>
+    <script src="../js/appointments.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0891b2;
+        }
+        .logo i {
+            margin-right: 6px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #0891b2;
+        }
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f1f5f9;
+            padding: 6px 16px 6px 12px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .avatar {
+            background: #0891b2;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        /* Appointments section */
+        .appointments-section {
+            padding: 40px 0;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+        .page-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .tabs {
+            display: flex;
+            gap: 16px;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 28px;
+        }
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #475569;
+            border-bottom: 3px solid transparent;
+        }
+        .tab.active {
+            color: #0891b2;
+            border-bottom-color: #0891b2;
+        }
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            border: 1px solid #e2e8f0;
+        }
+        .filter-btn.active {
+            background: #0891b2;
+            color: white;
+            border-color: #0891b2;
+        }
+        .appointment-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .appointment-info {
+            flex: 2;
+        }
+        .appointment-info h3 {
+            margin-bottom: 8px;
+        }
+        .appointment-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.85rem;
+            color: #475569;
+            margin: 8px 0;
+        }
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .status.confirmed { background: #dcfce7; color: #15803d; }
+        .status.pending { background: #fef9c3; color: #854d0e; }
+        .status.completed { background: #e0f2fe; color: #0369a1; }
+        .status.cancelled { background: #fee2e2; color: #b91c1c; }
+        .appointment-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .btn-primary {
+            background: #0891b2;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            background: white;
+            border-radius: 24px;
+            color: #64748b;
+        }
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 32px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+        }
+        .modal-content h3 {
+            margin-bottom: 16px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 24px;
+            font-family: inherit;
+        }
+        footer {
+            background: white;
+            text-align: center;
+            padding: 24px;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 40px;
+        }
+        @media (max-width: 700px) {
+            .appointment-card { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"><i class="fas fa-hospital-user"></i> HealthCare+</div>
+                <div class="nav-links">
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="appointments.html" class="active">Appointments</a>
+                    <a href="patient-records.html">Patient Records</a>
+                    <a href="profile.html">Profile</a>
+                    <a href="../login.html" id="logoutBtn">Logout</a>
+                </div>
+                <div class="user-menu">
+                    <div class="avatar">DS</div>
+                    <span>Dr. Sarah Johnson</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="appointments-section">
+        <div class="container">
+            <div class="page-header">
+                <h1>Appointments</h1>
+                <div class="filter-bar">
+                    <div class="filter-btn active" data-filter="all">All</div>
+                    <div class="filter-btn" data-filter="today">Today</div>
+                    <div class="filter-btn" data-filter="upcoming">Upcoming</div>
+                    <div class="filter-btn" data-filter="past">Past</div>
+                </div>
+            </div>
+
+            <div id="appointmentsContainer">
+                <div class="empty-state">Loading appointments...</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Prescription Modal -->
+    <div id="prescriptionModal" class="modal">
+        <div class="modal-content">
+            <h3>Add Prescription</h3>
+            <form id="prescriptionForm">
+                <div class="form-group">
+                    <label>Medication</label>
+                    <input type="text" id="medication" required placeholder="e.g., Amoxicillin 500mg">
+                </div>
+                <div class="form-group">
+                    <label>Dosage & Instructions</label>
+                    <textarea rows="3" id="instructions" placeholder="Take twice daily for 7 days"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Additional Notes</label>
+                    <textarea rows="2" id="prescNotes" placeholder="Any other remarks"></textarea>
+                </div>
+                <div class="modal-buttons" style="display: flex; gap: 12px; justify-content: flex-end;">
+                    <button type="button" class="btn-outline" id="closeModalBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Prescription</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 HealthCare+ — Secure & Trusted Healthcare Platform</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mock appointments data
+        let appointments = [
+            { id: 1, patientName: "John Doe", date: "2025-04-26", time: "10:00 AM", type: "General Checkup", status: "confirmed", age: 35, phone: "+1 234 567 8900" },
+            { id: 2, patientName: "Emily Smith", date: "2025-04-26", time: "11:30 AM", type: "Follow-up", status: "confirmed", age: 28, phone: "+1 345 678 9012" },
+            { id: 3, patientName: "Robert Brown", date: "2025-04-26", time: "2:00 PM", type: "Blood Pressure", status: "pending", age: 52, phone: "+1 456 789 0123" },
+            { id: 4, patientName: "Lisa Davis", date: "2025-04-26", time: "3:30 PM", type: "Consultation", status: "confirmed", age: 42, phone: "+1 567 890 1234" },
+            { id: 5, patientName: "Michael Wilson", date: "2025-04-28", time: "9:30 AM", type: "Diabetes Check", status: "confirmed", age: 60, phone: "+1 678 901 2345" },
+            { id: 6, patientName: "Sarah Martinez", date: "2025-04-29", time: "1:00 PM", type: "Vaccination", status: "pending", age: 7, phone: "+1 789 012 3456" },
+            { id: 7, patientName: "James Taylor", date: "2025-04-15", time: "11:00 AM", type: "X-Ray Review", status: "completed", age: 45, phone: "+1 890 123 4567" },
+            { id: 8, patientName: "Linda Anderson", date: "2025-04-10", time: "2:30 PM", type: "Allergy Test", status: "cancelled", age: 31, phone: "+1 901 234 5678" }
+        ];
+
+        let currentFilter = "all";
+
+        function getStatusBadge(status) {
+            return `<span class="status ${status}">${status.charAt(0).toUpperCase() + status.slice(1)}</span>`;
+        }
+
+        function formatDate(dateStr) {
+            const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateStr).toLocaleDateString('en-US', options);
+        }
+
+        function filterAppointments() {
+            const today = new Date().toISOString().split('T')[0];
+            if (currentFilter === "today") {
+                return appointments.filter(a => a.date === today);
+            } else if (currentFilter === "upcoming") {
+                return appointments.filter(a => a.date > today && a.status !== 'cancelled');
+            } else if (currentFilter === "past") {
+                return appointments.filter(a => a.date < today || a.status === 'completed');
+            } else {
+                return appointments;
+            }
+        }
+
+        let currentAppointmentId = null;
+
+        function openPrescriptionModal(appointmentId) {
+            currentAppointmentId = appointmentId;
+            document.getElementById('prescriptionModal').style.display = 'flex';
+        }
+
+        function updateAppointmentStatus(id, newStatus) {
+            const appt = appointments.find(a => a.id === id);
+            if (appt && appt.status !== 'cancelled' && appt.status !== 'completed') {
+                appt.status = newStatus;
+                renderAppointments();
+                alert(`Appointment #${id} marked as ${newStatus}.`);
+                // In real app: PUT /api/appointments/${id}
+            } else {
+                alert("Cannot update status for completed or cancelled appointments.");
+            }
+        }
+
+        function cancelAppointment(id) {
+            if (confirm("Cancel this appointment?")) {
+                const appt = appointments.find(a => a.id === id);
+                if (appt && appt.status !== 'completed') {
+                    appt.status = 'cancelled';
+                    renderAppointments();
+                    alert("Appointment cancelled.");
+                } else {
+                    alert("Cannot cancel completed appointment.");
+                }
+            }
+        }
+
+        function renderAppointments() {
+            const filtered = filterAppointments();
+            const container = document.getElementById('appointmentsContainer');
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="empty-state">No appointments found for this filter.</div>`;
+                return;
+            }
+            container.innerHTML = filtered.map(app => `
+                <div class="appointment-card">
+                    <div class="appointment-info">
+                        <h3>${app.patientName} (Age: ${app.age})</h3>
+                        <div class="appointment-details">
+                            <span><i class="far fa-calendar-alt"></i> ${formatDate(app.date)}</span>
+                            <span><i class="far fa-clock"></i> ${app.time}</span>
+                            <span><i class="fas fa-stethoscope"></i> ${app.type}</span>
+                            <span><i class="fas fa-phone"></i> ${app.phone}</span>
+                            ${getStatusBadge(app.status)}
+                        </div>
+                    </div>
+                    <div class="appointment-actions">
+                        ${app.status !== 'cancelled' && app.status !== 'completed' ? `
+                            <button class="btn-primary" onclick="updateAppointmentStatus(${app.id}, 'completed')"><i class="fas fa-check-circle"></i> Complete</button>
+                            <button class="btn-outline" onclick="openPrescriptionModal(${app.id})"><i class="fas fa-prescription-bottle"></i> Prescription</button>
+                            <button class="btn-outline" onclick="cancelAppointment(${app.id})"><i class="fas fa-times-circle"></i> Cancel</button>
+                        ` : `
+                            ${app.status === 'completed' ? `<button class="btn-outline" disabled style="opacity:0.5;">Completed</button>` : ''}
+                            ${app.status === 'cancelled' ? `<button class="btn-outline" disabled style="opacity:0.5;">Cancelled</button>` : ''}
+                        `}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter listeners
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderAppointments();
+            });
+        });
+
+        // Prescription modal
+        document.getElementById('prescriptionForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const medication = document.getElementById('medication').value;
+            const instructions = document.getElementById('instructions').value;
+            alert(`Prescription saved for appointment #${currentAppointmentId}\nMedication: ${medication}\nInstructions: ${instructions}`);
+            document.getElementById('prescriptionModal').style.display = 'none';
+            document.getElementById('prescriptionForm').reset();
+            // In real app: POST /api/prescriptions
+        });
+        document.getElementById('closeModalBtn').addEventListener('click', () => {
+            document.getElementById('prescriptionModal').style.display = 'none';
+        });
+        window.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('prescriptionModal')) {
+                document.getElementById('prescriptionModal').style.display = 'none';
+            }
+        });
+
+        // Logout
+        document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.clear();
+            window.location.href = '../login.html';
+        });
+
+        renderAppointments();
+    </script>
+</body>
+</html>

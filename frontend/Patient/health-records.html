@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Records | HealthCare+</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0891b2;
+        }
+        .logo i {
+            margin-right: 6px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #0891b2;
+        }
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f1f5f9;
+            padding: 6px 16px 6px 12px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .avatar {
+            background: #0891b2;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        /* Main content */
+        .records-section {
+            padding: 40px 0;
+        }
+        .page-header {
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .page-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .btn-upload {
+            background: #0891b2;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+        .filter-btn.active {
+            background: #0891b2;
+            color: white;
+            border-color: #0891b2;
+        }
+        .record-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .record-info {
+            flex: 2;
+        }
+        .record-info h3 {
+            margin-bottom: 8px;
+        }
+        .record-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.85rem;
+            color: #475569;
+            margin: 8px 0;
+        }
+        .record-diagnosis {
+            background: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+        .record-actions {
+            display: flex;
+            gap: 12px;
+        }
+        .btn-icon {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .btn-icon:hover {
+            background: #f1f5f9;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 24px;
+            color: #64748b;
+        }
+        /* Modal for upload */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 32px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+        }
+        .modal-content h3 {
+            margin-bottom: 16px;
+        }
+        .modal-content .form-group {
+            margin-bottom: 20px;
+        }
+        .modal-content label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .modal-content input, .modal-content textarea, .modal-content select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 24px;
+            font-family: inherit;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+        footer {
+            background: white;
+            text-align: center;
+            padding: 24px;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+        @media (max-width: 700px) {
+            .record-card { flex-direction: column; align-items: stretch; }
+            .record-actions { justify-content: flex-end; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"><i class="fas fa-hospital-user"></i> HealthCare+</div>
+                <div class="nav-links">
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="book-appointment.html">Book Appointment</a>
+                    <a href="my-appointments.html">My Appointments</a>
+                    <a href="health-records.html" class="active">Health Records</a>
+                    <a href="profile.html">Profile</a>
+                    <a href="../login.html" id="logoutBtn">Logout</a>
+                </div>
+                <div class="user-menu">
+                    <div class="avatar">JD</div>
+                    <span>John Doe</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="records-section">
+        <div class="container">
+            <div class="page-header">
+                <h1><i class="fas fa-notes-medical"></i> Health Records</h1>
+                <button class="btn-upload" id="showUploadModalBtn"><i class="fas fa-upload"></i> Upload New Record</button>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filter-btn active" data-filter="all">All</div>
+                <div class="filter-btn" data-filter="prescription">Prescriptions</div>
+                <div class="filter-btn" data-filter="lab">Lab Reports</div>
+                <div class="filter-btn" data-filter="diagnosis">Diagnosis</div>
+            </div>
+
+            <div id="recordsContainer">
+                <!-- Records will be loaded here -->
+                <div class="empty-state">Loading...</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <h3>Upload Health Record</h3>
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label>Record Title *</label>
+                    <input type="text" id="recordTitle" required placeholder="e.g., Blood Test Results">
+                </div>
+                <div class="form-group">
+                    <label>Record Type</label>
+                    <select id="recordType">
+                        <option value="prescription">Prescription</option>
+                        <option value="lab">Lab Report</option>
+                        <option value="diagnosis">Diagnosis Report</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Date of Record *</label>
+                    <input type="date" id="recordDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Doctor Name</label>
+                    <input type="text" id="recordDoctor" placeholder="Dr. Name">
+                </div>
+                <div class="form-group">
+                    <label>Description / Diagnosis</label>
+                    <textarea rows="3" id="recordDescription" placeholder="Enter details..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Upload File (PDF/Image)</label>
+                    <input type="file" id="recordFile" accept=".pdf,.jpg,.png">
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-icon" id="closeModalBtn">Cancel</button>
+                    <button type="submit" class="btn-upload" style="background:#0891b2;">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 HealthCare+ — Your trusted health partner.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mock health records data
+        let healthRecords = [
+            {
+                id: 1,
+                title: "Annual Physical - 2025",
+                type: "diagnosis",
+                date: "2025-03-15",
+                doctor: "Dr. Sarah Johnson",
+                description: "Normal blood pressure, healthy BMI. Recommended annual flu shot.",
+                fileUrl: "#"
+            },
+            {
+                id: 2,
+                title: "Blood Test Results",
+                type: "lab",
+                date: "2025-02-28",
+                doctor: "LabCorp",
+                description: "Complete blood count: All values within normal range. Cholesterol slightly elevated.",
+                fileUrl: "#"
+            },
+            {
+                id: 3,
+                title: "Allergy Prescription",
+                type: "prescription",
+                date: "2025-01-20",
+                doctor: "Dr. Michael Chen",
+                description: "Cetirizine 10mg once daily for seasonal allergies.",
+                fileUrl: "#"
+            },
+            {
+                id: 4,
+                title: "Chest X-Ray Report",
+                type: "lab",
+                date: "2024-12-10",
+                doctor: "Dr. Emily Rodriguez",
+                description: "No abnormalities detected. Clear lungs.",
+                fileUrl: "#"
+            }
+        ];
+
+        let currentFilter = "all";
+
+        function getTypeIcon(type) {
+            switch(type) {
+                case 'prescription': return '<i class="fas fa-prescription-bottle"></i>';
+                case 'lab': return '<i class="fas fa-flask"></i>';
+                case 'diagnosis': return '<i class="fas fa-stethoscope"></i>';
+                default: return '<i class="fas fa-file-medical"></i>';
+            }
+        }
+
+        function formatDate(dateStr) {
+            return new Date(dateStr).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        }
+
+        function filterRecords() {
+            if (currentFilter === "all") return healthRecords;
+            return healthRecords.filter(r => r.type === currentFilter);
+        }
+
+        function deleteRecord(id) {
+            if (confirm("Are you sure you want to delete this record?")) {
+                healthRecords = healthRecords.filter(r => r.id !== id);
+                renderRecords();
+                alert("Record deleted.");
+                // In real app: DELETE request to backend
+            }
+        }
+
+        function downloadRecord(record) {
+            alert(`Downloading ${record.title}...\n(Connect to backend for actual file download)`);
+            // window.open(record.fileUrl, '_blank');
+        }
+
+        function renderRecords() {
+            const filtered = filterRecords();
+            const container = document.getElementById('recordsContainer');
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="empty-state"><i class="fas fa-folder-open" style="font-size: 3rem; margin-bottom: 16px;"></i><p>No health records found.</p><button class="btn-upload" id="emptyUploadBtn" style="margin-top: 16px;">Upload Your First Record</button></div>`;
+                const emptyBtn = document.getElementById('emptyUploadBtn');
+                if (emptyBtn) emptyBtn.addEventListener('click', () => document.getElementById('uploadModal').style.display = 'flex');
+                return;
+            }
+            container.innerHTML = filtered.map(record => `
+                <div class="record-card">
+                    <div class="record-info">
+                        <h3>${getTypeIcon(record.type)} ${record.title}</h3>
+                        <div class="record-meta">
+                            <span><i class="far fa-calendar-alt"></i> ${formatDate(record.date)}</span>
+                            <span><i class="fas fa-user-md"></i> ${record.doctor}</span>
+                            <span><i class="fas fa-tag"></i> ${record.type.charAt(0).toUpperCase() + record.type.slice(1)}</span>
+                        </div>
+                        <div class="record-diagnosis">
+                            ${record.description}
+                        </div>
+                    </div>
+                    <div class="record-actions">
+                        <button class="btn-icon" onclick="downloadRecord(${JSON.stringify(record).replace(/"/g, '&quot;')})"><i class="fas fa-download"></i> Download</button>
+                        <button class="btn-icon" style="border-color:#fee2e2; color:#b91c1c;" onclick="deleteRecord(${record.id})"><i class="fas fa-trash-alt"></i> Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Upload new record (frontend mock)
+        document.getElementById('uploadForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('recordTitle').value;
+            const type = document.getElementById('recordType').value;
+            const date = document.getElementById('recordDate').value;
+            const doctor = document.getElementById('recordDoctor').value || "Self-uploaded";
+            const description = document.getElementById('recordDescription').value;
+            const fileInput = document.getElementById('recordFile');
+            
+            if (!title || !date) {
+                alert("Please fill required fields (Title and Date).");
+                return;
+            }
+            
+            // Create new record object
+            const newId = healthRecords.length > 0 ? Math.max(...healthRecords.map(r => r.id)) + 1 : 1;
+            const newRecord = {
+                id: newId,
+                title: title,
+                type: type,
+                date: date,
+                doctor: doctor,
+                description: description || "No description provided",
+                fileUrl: "#"
+            };
+            healthRecords.unshift(newRecord); // add to top
+            renderRecords();
+            document.getElementById('uploadModal').style.display = 'none';
+            document.getElementById('uploadForm').reset();
+            alert("Record uploaded successfully! (Demo)");
+            // In real app: send FormData to backend /api/records
+        });
+        
+        // Modal controls
+        document.getElementById('showUploadModalBtn').addEventListener('click', () => {
+            document.getElementById('uploadModal').style.display = 'flex';
+        });
+        document.getElementById('closeModalBtn').addEventListener('click', () => {
+            document.getElementById('uploadModal').style.display = 'none';
+        });
+        window.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('uploadModal')) {
+                document.getElementById('uploadModal').style.display = 'none';
+            }
+        });
+        
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderRecords();
+            });
+        });
+        
+        // Set min date for upload
+        document.getElementById('recordDate').valueAsDate = new Date();
+        
+        // Logout
+        document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.clear();
+            window.location.href = '../login.html';
+        });
+        
+        renderRecords();
+    </script>
+</body>
+</html>

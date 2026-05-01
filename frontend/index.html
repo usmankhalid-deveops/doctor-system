@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthCare+ | Online Doctor Appointment & Health Records</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="js/appointments.js"></script>
+    <link href="https://www.google.com/imgres?q=doctor%20images&imgurl=https%3A%2F%2Fhips.hearstapps.com%2Fhmg-prod%2Fimages%2Fportrait-of-a-happy-young-doctor-in-his-clinic-royalty-free-image-1661432441.jpg%3Fcrop%3D0.66698xw%3A1xh%3Bcenter%2Ctop%26resize%3D1200%3A*&imgrefurl=https%3A%2F%2Fwww.menshealth.com%2Fhealth%2Fa40971698%2F5-questions-your-doctor-wishes-youd-ask%2F&docid=nuUS4Tx-8chAsM&tbnid=HNrnTPxdB8sBAM&vet=12ahUKEwjvhO_n2ouUAxUoU6QEHYO_GiwQnPAOegQIORAB..i&w=1200&h=1200&hcb=2&ved=2ahUKEwjvhO_n2ouUAxUoU6QEHYO_GiwQnPAOegQIORAB"
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Header & Navigation */
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0891b2;
+        }
+        .logo i {
+            margin-right: 8px;
+            color: #0d9488;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #0891b2;
+        }
+        .btn-outline {
+            border: 1.5px solid #0891b2;
+            padding: 8px 20px;
+            border-radius: 40px;
+            background: transparent;
+        }
+        .btn-outline:hover {
+            background: #0891b2;
+            color: white !important;
+        }
+        .btn-solid {
+            background: #0891b2;
+            color: white;
+            padding: 8px 24px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 600;
+        }
+        .btn-solid:hover {
+            background: #0d9488;
+        }
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 60px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #0f172a, #0891b2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #475569;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-large {
+            padding: 12px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.2s;
+        }
+        .btn-primary {
+            background: #0891b2;
+            color: white;
+            box-shadow: 0 4px 12px rgba(8,145,178,0.3);
+        }
+        .btn-primary:hover {
+            background: #0d9488;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: white;
+            color: #0891b2;
+            border: 1.5px solid #0891b2;
+        }
+        .btn-secondary:hover {
+            background: #f0fdfa;
+        }
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        .hero-image img {
+            max-width: 100%;
+            width: 450px;
+            border-radius: 32px;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.15);
+            object-fit: cover;
+        }
+        /* Features */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 48px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 32px;
+        }
+        .feature-card {
+            text-align: center;
+            padding: 32px 20px;
+            border-radius: 24px;
+            background: #f8fafc;
+            transition: 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            color: #0891b2;
+            margin-bottom: 20px;
+        }
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+        .feature-card p {
+            color: #475569;
+        }
+        /* How it works */
+        .steps {
+            padding: 80px 0;
+            background: #f0f9ff;
+        }
+        .steps-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .step {
+            flex: 1;
+            text-align: center;
+            background: white;
+            padding: 32px 20px;
+            border-radius: 32px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: #0891b2;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 48px 0 24px;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 16px;
+        }
+        .footer-col a {
+            color: #94a3b8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #334155;
+            padding-top: 24px;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .nav-links { gap: 16px; margin-top: 12px; }
+            nav { flex-direction: column; }
+            .hero-image img { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-hospital-user"></i> HealthCare+
+                </div>
+                <div class="nav-links">
+                    <a href="#">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#howitworks">How it works</a>
+                    <a href="login.html" class="btn-outline">Login</a>
+                    <a href="register.html" class="btn-solid">Sign Up</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <div class="container">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Your Health, <br> Digitally Empowered</h1>
+                    <p>Book appointments with trusted doctors, access your health records anytime, and manage your wellness journey — all in one secure platform.</p>
+                    <div class="hero-buttons">
+                        <a href="register.html" class="btn-large btn-primary">Get Started →</a>
+                        <a href="login.html" class="btn-large btn-secondary">Existing Patient? Login</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <!-- Real doctor image from free stock (Pixabay) -->
+                    <img src="https://cdn.pixabay.com/photo/2020/10/28/12/10/doctor-5692951_640.jpg" alt="Doctor with stethoscope">
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features" id="features">
+            <div class="container">
+                <h2 class="section-title">Everything you need, in one place</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+                        <h3>Book Appointments</h3>
+                        <p>Find available doctors and book same-day or future appointments in seconds.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-notes-medical"></i></div>
+                        <h3>Health Records</h3>
+                        <p>Securely store and access your prescriptions, lab reports, and medical history.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-user-md"></i></div>
+                        <h3>Expert Doctors</h3>
+                        <p>Choose from a wide range of specialists based on your needs and location.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Secure & Private</h3>
+                        <p>Your data is encrypted and only shared with your authorized healthcare providers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="steps" id="howitworks">
+            <div class="container">
+                <h2 class="section-title">How it works</h2>
+                <div class="steps-grid">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Create Account</h3>
+                        <p>Sign up as a patient and complete your profile.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Find a Doctor</h3>
+                        <p>Search by specialty, availability, or rating.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Book & Confirm</h3>
+                        <p>Select a time slot and receive instant confirmation.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>Manage Records</h3>
+                        <p>View your appointment history and health data anytime.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>HealthCare+</h4>
+                    <p>Secure online doctor appointments<br>and digital health records.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="#">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#howitworks">How it works</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                    <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+                    <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2025 HealthCare+ — All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
